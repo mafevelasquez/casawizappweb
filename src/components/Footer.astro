@@ -1,0 +1,23 @@
+---
+import { APP_URL, PRIVACY_PUBLISHED, privacyPath, type Locale } from '../config';
+import type { Messages } from '../i18n/en';
+import { privacy } from '../i18n/privacy';
+import Logo from './Logo.astro';
+
+interface Props { locale: Locale; t: Messages; otherPath: string; sample?: boolean }
+const { locale, t, otherPath, sample = false } = Astro.props;
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const link = 'inline-flex min-h-11 items-center font-bold underline underline-offset-4';
+---
+<footer class="bg-teal-deep text-white">
+  <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-4 py-10 text-base">
+    <div class="mr-auto max-w-[36rem]">
+      <p class="flex items-center gap-2.5 text-xl font-extrabold"><Logo class="size-8" />Casawiz</p>
+      <p class="mt-3">{t.footer.text}</p>
+      {sample && <p class="mt-1">{t.footer.sample}</p>}
+    </div>
+    {(PRIVACY_PUBLISHED || import.meta.env.DEV) && <a href={privacyPath(locale)} class={link}>{privacy[locale].title}</a>}
+    <a href={otherPath} hreflang={other} lang={other} class={link}>{t.otherLanguage.name}</a>
+    <a href={APP_URL} class={link}>{t.cta}</a>
+  </div>
+</footer>

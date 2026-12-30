@@ -4,10 +4,10 @@ import '../styles/global.css';
 import { APP_URL, homePath, sitePath, type Locale } from '../config';
 import type { Messages } from '../i18n/en';
 
-interface Props { locale: Locale; t: Messages; title?: string; index?: boolean }
-const { locale, t, title = t.meta.title, index = true } = Astro.props;
-const absolute = (path: string) => new URL(path, Astro.site).href;
-const url = absolute(homePath(locale));
+interface Props { locale: Locale; t: Messages; title?: string; description?: string; path?: (locale: Locale) => string; index?: boolean }
+const { locale, t, title = t.meta.title, description = t.meta.description, path = homePath, index = true } = Astro.props;
+const absolute = (to: string) => new URL(to, Astro.site).href;
+const url = absolute(path(locale));
 const image = absolute(sitePath(`og-${locale}.png`));
 const data = {
   '@context': 'https://schema.org',
@@ -26,7 +26,7 @@ const data = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={t.meta.description} />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#0A756E" />
     <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={sitePath('apple-touch-icon.png')} />
@@ -34,14 +34,14 @@ const data = {
     {index ? (
       <Fragment>
         <link rel="canonical" href={url} />
-        <link rel="alternate" hreflang="en" href={absolute(homePath('en'))} />
-        <link rel="alternate" hreflang="es" href={absolute(homePath('es'))} />
-        <link rel="alternate" hreflang="x-default" href={absolute(homePath('en'))} />
+        <link rel="alternate" hreflang="en" href={absolute(path('en'))} />
+        <link rel="alternate" hreflang="es" href={absolute(path('es'))} />
+        <link rel="alternate" hreflang="x-default" href={absolute(path('en'))} />
         <link rel="sitemap" href={sitePath('sitemap-index.xml')} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Casawiz" />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={t.meta.description} />
+        <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta property="og:locale" content={locale === 'es' ? 'es_419' : 'en_US'} />
         <meta property="og:image" content={image} />

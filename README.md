@@ -19,6 +19,7 @@ npm run preview  # serve dist/
 |---|---|
 | Wording | `src/i18n/en.ts` and `src/i18n/es.ts` (the build fails if a key is missing) |
 | App address, or invite-only ↔ open sign-ups | `src/config.ts` |
+| Privacy policy | `src/i18n/privacy.ts`; it is published only once `PRIVACY.operator` in `src/config.ts` is filled in |
 | Sections and layout | `src/components/Landing.astro`, `House.astro` |
 | Colors and type | `src/styles/global.css` |
 | Screenshots | `src/assets/shots/<en or es>-<name>.png` (made-up family, never real data) |

@@ -16,3 +16,21 @@ export function sitePath(path = ''): string {
 }
 
 export const homePath = (locale: Locale): string => sitePath(locale === 'es' ? 'es/' : '');
+
+/**
+ * The privacy policy (src/i18n/privacy.ts). It is left out of the published site,
+ * and nothing links to it, until `operator` names the person or company
+ * responsible for Casawiz. `npm run dev` always shows it, for review.
+ * Before filling it in, check that `email` really receives mail.
+ */
+export const PRIVACY = {
+  operator: 'Casawiz Corp',
+  email: 'privacy@casawizapp.com',
+  /** Change it whenever the meaning of the policy changes. */
+  updated: '2026-12-30',
+};
+
+export const PRIVACY_PUBLISHED = PRIVACY.operator !== '';
+
+const PRIVACY_SLUG = { en: 'privacy/', es: 'es/privacidad/' };
+export const privacyPath = (locale: Locale): string => sitePath(PRIVACY_SLUG[locale]);

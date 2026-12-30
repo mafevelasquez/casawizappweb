@@ -1,0 +1,49 @@
+---
+import { Languages } from '@lucide/astro';
+import { homePath, PRIVACY, privacyPath, type Locale } from '../config';
+import { en } from '../i18n/en';
+import { es } from '../i18n/es';
+import { privacy } from '../i18n/privacy';
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import Logo from './Logo.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = locale === 'es' ? es : en;
+const p = privacy[locale];
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(PRIVACY.updated));
+---
+<Base {locale} {t} title={`${p.title} | Casawiz`} description={p.description} path={privacyPath}>
+  <a href="#main" class="sr-only z-20 rounded-xl bg-white font-bold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3">{t.skip}</a>
+  <header class="bg-teal text-white">
+    <div class="wrap flex items-center gap-4 py-4">
+      <a href={homePath(locale)} class="mr-auto flex min-h-11 items-center gap-2.5 text-2xl font-extrabold"><Logo class="size-10 rounded-xl ring-2 ring-white/25" />Casawiz</a>
+      <a href={privacyPath(other)} hreflang={other} lang={other} class="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-bold hover:bg-teal-deep"><Languages class="size-5" aria-hidden="true" />{t.otherLanguage.name}</a>
+    </div>
+  </header>
+  <main id="main" class="wrap max-w-[52rem] py-12 sm:py-20">
+    <h1 class="text-[clamp(2.3rem,1.4rem+3.6vw,3.5rem)] leading-[1.05] font-extrabold tracking-tight">{p.title}</h1>
+    <p class="mt-4 text-muted">{p.updated} <time datetime={PRIVACY.updated}>{date}</time></p>
+    <section class="mt-10 rounded-3xl bg-budget p-6 sm:p-9">
+      <h2 class="text-2xl">{p.summaryTitle}</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 text-xl leading-snug">{p.summary.map((line) => <li>{line}</li>)}</ul>
+    </section>
+    {p.sections.map((section) => (
+      <section class="mt-12">
+        <h2 class="text-3xl">{section.title}</h2>
+        {section.body.map((block) =>
+          typeof block === 'string' ? <p class="mt-4">{block}</p> : (
+            <ul class="mt-4 list-disc space-y-3 pl-6">{block.map(([start, rest]) => <li><strong>{start}</strong> {rest}</li>)}</ul>
+          ),
+        )}
+      </section>
+    ))}
+    <section class="mt-12">
+      <h2 class="text-3xl">{p.contactTitle}</h2>
+      <p class="mt-4">{p.contact} <a href={`mailto:${PRIVACY.email}`} class="font-bold text-teal underline underline-offset-4">{PRIVACY.email}</a>.</p>
+    </section>
+  </main>
+  <Footer {locale} {t} otherPath={privacyPath(other)} />
+</Base>

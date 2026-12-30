@@ -1,0 +1,10 @@
+---
+import PrivacyPage from '../components/PrivacyPage.astro';
+import { PRIVACY_PUBLISHED } from '../config';
+
+// No page at all until the policy may be published (src/config.ts).
+export function getStaticPaths() {
+  return PRIVACY_PUBLISHED || import.meta.env.DEV ? [{ params: { privacy: 'privacy' } }] : [];
+}
+---
+<PrivacyPage locale="en" />
