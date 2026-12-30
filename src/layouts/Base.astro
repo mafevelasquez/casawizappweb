@@ -1,0 +1,57 @@
+---
+import nunito from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { APP_URL, homePath, sitePath, type Locale } from '../config';
+import type { Messages } from '../i18n/en';
+
+interface Props { locale: Locale; t: Messages; title?: string; index?: boolean }
+const { locale, t, title = t.meta.title, index = true } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const url = absolute(homePath(locale));
+const image = absolute(sitePath(`og-${locale}.png`));
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Casawiz',
+  url: APP_URL,
+  description: t.meta.description,
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'Any (web browser)',
+  inLanguage: ['en', 'es'],
+};
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#0A756E" />
+    <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={sitePath('apple-touch-icon.png')} />
+    <link rel="preload" href={nunito} as="font" type="font/woff2" crossorigin />
+    {index ? (
+      <Fragment>
+        <link rel="canonical" href={url} />
+        <link rel="alternate" hreflang="en" href={absolute(homePath('en'))} />
+        <link rel="alternate" hreflang="es" href={absolute(homePath('es'))} />
+        <link rel="alternate" hreflang="x-default" href={absolute(homePath('en'))} />
+        <link rel="sitemap" href={sitePath('sitemap-index.xml')} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Casawiz" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={t.meta.description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:locale" content={locale === 'es' ? 'es_419' : 'en_US'} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={t.meta.imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+      </Fragment>
+    ) : <meta name="robots" content="noindex" />}
+  </head>
+  <body><slot /></body>
+</html>

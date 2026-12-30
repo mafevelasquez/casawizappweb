@@ -1,0 +1,9 @@
+---
+import { Check } from '@lucide/astro';
+interface Props { items: string[] }
+---
+<ul class="mt-6 space-y-3">
+  {Astro.props.items.map((item) => (
+    <li class="flex gap-3"><Check class="mt-1 size-6 shrink-0" stroke-width={3} aria-hidden="true" /><span>{item}</span></li>
+  ))}
+</ul>

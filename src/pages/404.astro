@@ -1,0 +1,22 @@
+---
+import Logo from '../components/Logo.astro';
+import { homePath } from '../config';
+import { en } from '../i18n/en';
+import { es } from '../i18n/es';
+import Base from '../layouts/Base.astro';
+---
+<Base locale="en" t={en} title="Casawiz: page not found" index={false}>
+  <main class="grid min-h-svh place-items-center bg-teal px-5 py-16 text-center text-white">
+    <div>
+      <Logo class="mx-auto size-24" />
+      <h1 class="mt-8 text-4xl font-extrabold">{en.notFound.title}</h1>
+      <p class="mt-2">{en.notFound.text}</p>
+      <a href={homePath('en')} class="btn mt-5 bg-lamp text-ink hover:bg-white">{en.notFound.back}</a>
+      <div lang="es" class="mt-12">
+        <h2 class="text-2xl">{es.notFound.title}</h2>
+        <p class="mt-2">{es.notFound.text}</p>
+        <a href={homePath('es')} class="btn mt-5 border-2 border-white/70 hover:bg-teal-deep">{es.notFound.back}</a>
+      </div>
+    </div>
+  </main>
+</Base>

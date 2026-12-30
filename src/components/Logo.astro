@@ -1,0 +1,10 @@
+---
+interface Props { class?: string }
+const { class: cls = 'size-10' } = Astro.props;
+---
+<svg viewBox="0 0 64 64" class={cls} aria-hidden="true">
+  <rect width="64" height="64" rx="16" fill="#0A756E"></rect>
+  <path d="M32 12 11 30.500a2.500 2.500 0 0 0 1.700 4.400H16V48a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5V34.900h3.300A2.500 2.500 0 0 0 53 30.500Z" fill="#FCF9F3"></path>
+  <path d="M23.500 37.500c2 5 5 7.500 8.500 7.500s6.500-2.500 8.500-7.500" fill="none" stroke="#0A756E" stroke-width="4" stroke-linecap="round"></path>
+  <circle cx="26" cy="30" r="2.600" fill="#0A756E"></circle><circle cx="38" cy="30" r="2.600" fill="#0A756E"></circle>
+</svg>

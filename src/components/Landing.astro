@@ -1,0 +1,201 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import { ArrowRight, Languages, MonitorSmartphone, MoonStar, Type } from '@lucide/astro';
+import { APP_URL, homePath, type Locale } from '../config';
+import { en } from '../i18n/en';
+import { es } from '../i18n/es';
+import Base from '../layouts/Base.astro';
+import House from './House.astro';
+import Logo from './Logo.astro';
+import Points from './Points.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = locale === 'es' ? es : en;
+const other: Locale = locale === 'es' ? 'en' : 'es';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.png', { eager: true });
+const shot = (name: string): ImageMetadata => {
+  const file = files[`../assets/shots/${locale}-${name}.png`];
+  if (!file) throw new Error(`Missing screenshot: ${locale}-${name}.png`);
+  return file.default;
+};
+const nav = [['#tasks', t.nav.features], ['#start', t.nav.start], ['#faq', t.nav.faq]];
+const everyoneIcons = [Languages, Type, MoonStar, MonitorSmartphone];
+const phone = { formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [260, 390, 580, 780], sizes: '(min-width: 640px) 290px, 70vw' };
+const desk = { formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [480, 800, 1200, 1600, 2560], sizes: '(min-width: 1024px) 700px, 92vw' };
+---
+<Base {locale} {t}>
+  <a href="#main" class="sr-only z-20 rounded-xl bg-white font-bold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3">{t.skip}</a>
+
+  <header class="bg-teal text-white">
+    <div class="wrap flex items-center gap-4 py-4">
+      <a href={homePath(locale)} class="mr-auto flex min-h-11 items-center gap-2.5 text-2xl font-extrabold">
+        <Logo class="size-10 rounded-xl ring-2 ring-white/25" />Casawiz
+      </a>
+      <nav aria-label={t.nav.label} class="hidden items-center gap-1 lg:flex">
+        {nav.map(([href, name]) => <a {href} class="inline-flex min-h-11 items-center rounded-xl px-4 font-bold hover:bg-teal-deep">{name}</a>)}
+      </nav>
+      <a href={homePath(other)} hreflang={other} lang={other} aria-label={`${t.otherLanguage.name}: ${t.otherLanguage.label}`} class="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-bold hover:bg-teal-deep">
+        <Languages class="size-5" aria-hidden="true" />{t.otherLanguage.name}
+      </a>
+      <a href={APP_URL} class="btn hidden min-h-11 bg-white px-5 py-2 text-teal-deep hover:bg-sand sm:inline-flex">{t.cta}</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="overflow-hidden bg-teal text-white">
+    <div class="wrap grid items-end gap-12 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-10">
+      <div class="self-center lg:pb-16">
+        <h1 class="text-[clamp(2.3rem,1.4rem+3.6vw,4rem)] leading-[1.05] font-extrabold tracking-tight">{t.hero.title}</h1>
+        <p class="mt-6 max-w-[34rem] text-xl leading-relaxed">{t.hero.text}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={APP_URL} class="btn bg-lamp text-ink hover:bg-white">{t.cta}<ArrowRight class="size-5" aria-hidden="true" /></a>
+          <a href="#tasks" class="btn border-2 border-white/70 hover:bg-teal-deep">{t.hero.secondary}</a>
+        </div>
+        <p class="mt-5 max-w-[30rem] text-base">{t.hero.note}</p>
+      </div>
+      <House {t} shot={shot('phone-home')} />
+    </div>
+    </section>
+
+    <section id="tasks" class="band overflow-hidden bg-tasks">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <h2 class="text-tasks-ink">{t.tasks.title}</h2>
+          <p class="mt-5 max-w-[34rem] text-xl">{t.tasks.text}</p>
+          <Points items={t.tasks.points} />
+        </div>
+        <Picture src={shot('phone-tasks')} alt={t.tasks.alt} {...phone} class="phone mx-auto h-auto w-[min(18rem,75vw)]" />
+      </div>
+    </section>
+
+    <section id="kitchen" class="band overflow-hidden bg-recipes">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div class="mx-auto flex w-full max-w-[36rem] items-start justify-center gap-3 max-lg:order-2 sm:gap-6">
+          <Picture src={shot('phone-recipe')} alt={t.kitchen.recipeAlt} {...phone} pictureAttributes={{ class: 'min-w-0 flex-1' }} class="phone h-auto w-full max-sm:rounded-3xl max-sm:border-4" />
+          <Picture src={shot('phone-shopping')} alt={t.kitchen.shoppingAlt} {...phone} pictureAttributes={{ class: 'mt-14 min-w-0 flex-1' }} class="phone h-auto w-full max-sm:rounded-3xl max-sm:border-4" />
+        </div>
+        <div>
+          <h2 class="text-recipes-ink">{t.kitchen.title}</h2>
+          <p class="mt-5 max-w-[34rem] text-xl">{t.kitchen.text}</p>
+          <Points items={t.kitchen.points} />
+        </div>
+      </div>
+    </section>
+
+    <section id="budget" class="band overflow-hidden bg-budget">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        <div>
+          <h2 class="text-budget-ink">{t.budget.title}</h2>
+          <p class="mt-5 max-w-[34rem] text-xl">{t.budget.text}</p>
+          <Points items={t.budget.points} />
+        </div>
+        <Picture src={shot('phone-budget')} alt={t.budget.alt} {...phone} pictureAttributes={{ class: 'sm:hidden' }} class="phone mx-auto h-auto w-[min(18rem,75vw)]" />
+        <Picture src={shot('desk-budget')} alt={t.budget.alt} {...desk} pictureAttributes={{ class: 'max-sm:hidden' }} class="h-auto w-full rounded-2xl border-[6px] border-ink shadow-[0_24px_50px_-18px_rgb(20_30_50/0.45)]" />
+      </div>
+    </section>
+
+    <section id="projects" class="overflow-hidden bg-projects pt-16 sm:pt-24">
+      <div class="wrap">
+        <div class="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-12">
+          <h2 class="text-projects-ink">{t.projects.title}</h2>
+          <p class="max-w-[34rem] text-xl">{t.projects.text}</p>
+        </div>
+        <Picture src={shot('phone-project')} alt={t.projects.alt} {...phone} pictureAttributes={{ class: 'mx-auto mt-10 block aspect-[4/5] w-[min(18rem,75vw)] overflow-hidden rounded-t-[2.1rem] border-[7px] border-b-0 border-ink sm:hidden' }} class="h-auto w-full" />
+        <Picture src={shot('desk-project')} alt={t.projects.alt} {...desk} sizes="(min-width: 1100px) 1000px, 92vw" pictureAttributes={{ class: 'mx-auto mt-12 block max-sm:hidden aspect-[16/9] max-w-[62rem] overflow-hidden rounded-t-2xl border-[6px] border-b-0 border-ink' }} class="h-auto w-full" />
+      </div>
+    </section>
+
+    <section id="assistant" class="band">
+      <div class="wrap">
+        <h2 class="max-w-[50rem]">{t.assistant.title}</h2>
+        <p class="mt-5 max-w-[38rem] text-xl">{t.assistant.text}</p>
+        <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <h3 class="font-bold text-muted">{t.assistant.tryLabel}</h3>
+            <ul class="mt-4 flex flex-col items-start gap-3">
+              {t.assistant.examples.map((text) => (
+                <li class="rounded-3xl rounded-bl-md bg-teal px-6 py-4 text-xl leading-snug font-bold text-white">{text}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-2xl font-extrabold">{t.assistant.controlTitle}</h3>
+            <Points items={t.assistant.control} />
+          </div>
+        </div>
+        <p class="mt-10 max-w-[44rem] text-base text-muted">{t.assistant.small}</p>
+      </div>
+    </section>
+
+    <section id="start" class="band bg-lamp">
+      <div class="wrap">
+        <h2>{t.start.title}</h2>
+        <ol class="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+          {t.start.steps.map((step, i) => (
+            <li class="flex gap-4 md:block">
+              <span aria-hidden="true" class="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink text-2xl font-extrabold text-lamp">{i + 1}</span>
+              <div><h3 class="text-2xl leading-tight font-extrabold md:mt-5">{step.title}</h3><p class="mt-2">{step.text}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>{t.everyone.title}</h2>
+        <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {t.everyone.items.map((item, i) => {
+            const Icon = everyoneIcons[i]!;
+            return (
+              <li>
+                <Icon class="size-9 text-teal" stroke-width={2} aria-hidden="true" />
+                <h3 class="mt-3 text-xl font-extrabold">{item.title}</h3>
+                <p class="mt-1 text-muted">{item.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="band bg-sand">
+      <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+        <h2>{t.faq.title}</h2>
+        <div class="divide-y-2 divide-ink/15">
+          {t.faq.items.map((item, i) => (
+            <details class="group" open={i === 0}>
+              <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 pr-2 text-xl font-extrabold [&::-webkit-details-marker]:hidden">
+                {item.q}<span aria-hidden="true" class="text-3xl leading-none font-bold text-teal transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
+              </summary>
+              <p class="max-w-[42rem] pb-6">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-teal text-white">
+      <div class="wrap band flex flex-col items-center text-center">
+        <h2 class="max-w-[44rem]">{t.closing.title}</h2>
+        <a href={APP_URL} class="btn mt-8 bg-lamp text-ink hover:bg-white">{t.cta}<ArrowRight class="size-5" aria-hidden="true" /></a>
+        <p class="mt-5">{t.closing.note}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-teal-deep text-white">
+    <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-4 py-10 text-base">
+      <div class="mr-auto max-w-[36rem]">
+        <p class="flex items-center gap-2.5 text-xl font-extrabold"><Logo class="size-8" />Casawiz</p>
+        <p class="mt-3">{t.footer.text}</p>
+        <p class="mt-1">{t.footer.sample}</p>
+      </div>
+      <a href={homePath(other)} hreflang={other} lang={other} class="inline-flex min-h-11 items-center font-bold underline underline-offset-4">{t.otherLanguage.name}</a>
+      <a href={APP_URL} class="inline-flex min-h-11 items-center font-bold underline underline-offset-4">{t.cta}</a>
+    </div>
+  </footer>
+</Base>

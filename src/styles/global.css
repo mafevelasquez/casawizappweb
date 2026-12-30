@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+
+/* Colors come from the app's own design tokens, one tint per section. */
+@theme {
+  --font-sans: 'Nunito Variable', 'Nunito Fallback', system-ui, sans-serif;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-cream: hsl(38 60% 97%);
+  --color-sand: hsl(36 42% 91%);
+  --color-ink: hsl(220 30% 17%);
+  --color-muted: hsl(220 12% 34%);
+  --color-teal: hsl(176 84% 25%);
+  --color-teal-deep: hsl(176 84% 17%);
+  --color-lamp: hsl(46 96% 60%);
+  --color-tasks: hsl(205 70% 90%);
+  --color-tasks-ink: hsl(205 70% 27%);
+  --color-shopping: hsl(335 70% 92%);
+  --color-shopping-ink: hsl(335 70% 27%);
+  --color-recipes: hsl(18 70% 90%);
+  --color-recipes-ink: hsl(18 70% 27%);
+  --color-budget: hsl(140 55% 88%);
+  --color-budget-ink: hsl(140 70% 22%);
+  --color-projects: hsl(268 70% 92%);
+  --color-projects-ink: hsl(268 70% 27%);
+  --color-household: hsl(38 70% 90%);
+  --color-household-ink: hsl(38 70% 27%);
+}
+
+/* Nunito's metrics on a system font, so text does not jump when it loads. */
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial');
+  size-adjust: 101.4%;
+  ascent-override: 99.7%;
+  descent-override: 34.8%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-lg leading-relaxed text-ink antialiased;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  h2 {
+    @apply text-[clamp(1.9rem,1.35rem+2.1vw,3rem)] leading-[1.1] font-extrabold tracking-tight;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+}
+@utility band {
+  @apply py-16 sm:py-24;
+}
+@utility btn {
+  @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl px-6 py-3 text-lg leading-tight font-extrabold transition-colors;
+}
+@utility phone {
+  @apply rounded-[2.1rem] border-[7px] border-ink bg-ink shadow-[0_24px_50px_-18px_rgb(20_30_50/0.45)];
+}
