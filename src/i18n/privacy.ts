@@ -45,6 +45,7 @@ export const privacy: Record<Locale, Policy> = {
         body: [
           [
             ['Your Google account basics.', 'When you sign in, Google gives us your name, email address, profile picture and an account identifier. We never receive your password, and we don’t ask for access to your Gmail, contacts, calendar or files.'],
+            ['That you are an adult.', 'When you create an account, we ask you to confirm that you are 18 or older, and we save the date and time you did. We don’t ask for your age or birth date. If you say you’re under 18, no account is created.'],
             ['What you and your household add.', 'Tasks, projects, notes, recipes, shopping lists, and budget entries such as amounts, dates, categories and how you paid. We never ask for bank or card numbers, so please don’t type them in notes.'],
             ['Household activity.', 'Who joined, left, invited someone, changed a role or deleted something, and when. Household owners can see this list.'],
             ['Use of the app.', 'When you last signed in, and daily counts of how much you use each section. We also record events such as “a task was completed”, linked to a household number and never to what you wrote.'],
@@ -103,7 +104,7 @@ export const privacy: Record<Locale, Policy> = {
       {
         title: 'Deleting your account',
         body: [
-          `Write to ${PRIVACY.email} from the email address you sign in with. We erase your name, email address, picture and usage counts, sign you out, disconnect your assistants and remove you from your households. If you were a household’s only member, we delete the household too.`,
+          `Write to ${PRIVACY.email} from the email address you sign in with. We erase your name, email address, picture, adult confirmation and usage counts, sign you out, disconnect your assistants and remove you from your households. If you were a household’s only member, we delete the household too.`,
           'What you added to a household with other members stays there for them, without your name. If you are the only owner of a household with other members, someone else must become an owner first.',
         ],
       },
@@ -130,7 +131,7 @@ export const privacy: Record<Locale, Policy> = {
       {
         title: 'Children',
         body: [
-          'Casawiz accounts are for people aged 18 or over. Adults may mention children in tasks or notes, so please add only what your household needs. If you think a minor has an account, write to us and we will delete it.',
+          'Casawiz accounts are for people aged 18 or over, and we ask each new person to confirm it. Adults may mention children in tasks or notes, so please add only what your household needs. If you think a minor has an account, write to us and we will delete it.',
         ],
       },
       {
@@ -167,6 +168,7 @@ export const privacy: Record<Locale, Policy> = {
         body: [
           [
             ['Los datos básicos de tu cuenta de Google.', 'Cuando entras, Google nos da tu nombre, correo electrónico, foto de perfil y un identificador de cuenta. Nunca recibimos tu contraseña ni pedimos acceso a tu Gmail, contactos, calendario o archivos.'],
+            ['Que eres mayor de edad.', 'Al crear una cuenta, te pedimos confirmar que tienes 18 años o más, y guardamos la fecha y la hora en que lo hiciste. No te pedimos tu edad ni tu fecha de nacimiento. Si respondes que tienes menos de 18, no se crea ninguna cuenta.'],
             ['Lo que tú y tu hogar agregan.', 'Tareas, proyectos, notas, recetas, listas de compras y movimientos del presupuesto, como montos, fechas, categorías y forma de pago. Nunca pedimos números de cuentas ni de tarjetas, así que no los escribas en las notas.'],
             ['La actividad del hogar.', 'Quién entró, salió, invitó a alguien, cambió un rol o borró algo, y cuándo. Los propietarios del hogar pueden ver esta lista.'],
             ['El uso de la aplicación.', 'Cuándo entraste por última vez y cuántas veces al día usas cada sección. También registramos eventos como «se completó una tarea», ligados a un número de hogar y nunca a lo que escribiste.'],
@@ -225,7 +227,7 @@ export const privacy: Record<Locale, Policy> = {
       {
         title: 'Cómo borrar tu cuenta',
         body: [
-          `Escribe a ${PRIVACY.email} desde el correo con el que entras. Eliminamos tu nombre, correo, foto y conteos de uso, cerramos tu sesión, desconectamos tus asistentes y te retiramos de tus hogares. Si eras la única persona de un hogar, también borramos el hogar.`,
+          `Escribe a ${PRIVACY.email} desde el correo con el que entras. Eliminamos tu nombre, correo, foto, confirmación de mayoría de edad y conteos de uso, cerramos tu sesión, desconectamos tus asistentes y te retiramos de tus hogares. Si eras la única persona de un hogar, también borramos el hogar.`,
           'Lo que agregaste a un hogar con otros miembros se queda allí para ellos, sin tu nombre. Si eres la única persona propietaria de un hogar con otros miembros, antes alguien más debe pasar a ser propietario.',
         ],
       },
@@ -252,7 +254,7 @@ export const privacy: Record<Locale, Policy> = {
       {
         title: 'Menores de edad',
         body: [
-          'Las cuentas de Casawiz son para personas de 18 años o más. Los adultos pueden mencionar a menores en tareas o notas, así que agrega solo lo que tu hogar necesite. Si crees que un menor tiene una cuenta, escríbenos y la borraremos.',
+          'Las cuentas de Casawiz son para personas de 18 años o más, y se lo preguntamos a cada persona nueva. Los adultos pueden mencionar a menores en tareas o notas, así que agrega solo lo que tu hogar necesite. Si crees que un menor tiene una cuenta, escríbenos y la borraremos.',
         ],
       },
       {
