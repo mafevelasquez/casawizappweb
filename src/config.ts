@@ -1,12 +1,12 @@
-/** Facts about the product that the site depends on. Change them here only. */
-export const APP_URL = 'https://app.casawizapp.com/';
+// Facts about the product that the site depends on. Change them here only.
 
 /**
  * Must match the app's sign-up mode (Admin → Server):
+ * 'soon' while nobody new can get in from this site (notes and FAQ say "Coming soon"),
  * 'invite' while new people need an invite link, 'open' when anyone can sign up.
  * It changes the call to action, the first step and the FAQ in both languages.
  */
-export const SIGNUPS: 'invite' | 'open' = 'invite';
+export const SIGNUPS: 'soon' | 'invite' | 'open' = 'soon';
 
 export type Locale = 'en' | 'es';
 

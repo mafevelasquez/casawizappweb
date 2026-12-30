@@ -37,7 +37,7 @@ export const privacy: Record<Locale, Policy> = {
       {
         title: 'Who is responsible',
         body: [
-          `${operator} runs Casawiz and is responsible for your information. This policy covers the app at app.casawizapp.com and this website.`,
+          `${operator} runs Casawiz and is responsible for your information. This policy covers the Casawiz app and this website.`,
         ],
       },
       {
@@ -159,7 +159,7 @@ export const privacy: Record<Locale, Policy> = {
       {
         title: 'Quién es responsable',
         body: [
-          `${PRIVACY.operator || '[nombre de la persona o empresa responsable]'} administra Casawiz y es responsable de tu información. Esta política cubre la aplicación en app.casawizapp.com y este sitio web.`,
+          `${PRIVACY.operator || '[nombre de la persona o empresa responsable]'} administra Casawiz y es responsable de tu información. Esta política cubre la aplicación Casawiz y este sitio web.`,
         ],
       },
       {

@@ -1,6 +1,7 @@
 import { SIGNUPS } from '../config';
 
 const open = SIGNUPS === 'open';
+const soon = SIGNUPS === 'soon';
 
 export const en = {
   meta: {
@@ -17,9 +18,11 @@ export const en = {
     title: 'Running the house shouldn’t live in one person’s head',
     text: 'Casawiz keeps your family’s tasks, budget, projects, shopping and recipes in one shared place. Everyone sees what needs doing, and who’s doing it.',
     secondary: 'See what’s inside',
-    note: open
-      ? 'Sign in with Google. Works in your browser, nothing to install.'
-      : 'Sign in with Google. New accounts need an invite link from a household.',
+    note: soon
+      ? 'Coming soon'
+      : open
+        ? 'Sign in with Google. Works in your browser, nothing to install.'
+        : 'Sign in with Google. New accounts need an invite link from a household.',
     houseLabel: 'Sections of Casawiz',
     phoneAlt:
       'Casawiz home screen: this month’s budget, and today’s tasks such as taking out the recycling and watering the plants.',
@@ -128,7 +131,9 @@ export const en = {
           }
         : {
             q: 'Can anyone sign up?',
-            a: 'Not yet. For now, new people need an invite link from someone who already has a household in Casawiz. If you have an account, you can sign in as usual.',
+            a: soon
+              ? 'Not yet. Casawiz is coming soon.'
+              : 'Not yet. For now, new people need an invite link from someone who already has a household in Casawiz. If you have an account, you can sign in as usual.',
           },
       {
         q: 'Who can see our information?',
@@ -154,9 +159,11 @@ export const en = {
   },
   closing: {
     title: 'Put the house on everyone’s list',
-    note: open
-      ? 'Sign in with Google to create your household.'
-      : 'Have an account or an invite link? You’re ready to go.',
+    note: soon
+      ? 'Coming soon'
+      : open
+        ? 'Sign in with Google to create your household.'
+        : 'Have an account or an invite link? You’re ready to go.',
   },
   footer: {
     text: 'A shared organizer for the people you live with.',

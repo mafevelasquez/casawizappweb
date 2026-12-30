@@ -1,5 +1,5 @@
 ---
-import { APP_URL, PRIVACY_PUBLISHED, privacyPath, type Locale } from '../config';
+import { PRIVACY_PUBLISHED, privacyPath, type Locale } from '../config';
 import type { Messages } from '../i18n/en';
 import { privacy } from '../i18n/privacy';
 import Logo from './Logo.astro';
@@ -18,6 +18,6 @@ const link = 'inline-flex min-h-11 items-center font-bold underline underline-of
     </div>
     {(PRIVACY_PUBLISHED || import.meta.env.DEV) && <a href={privacyPath(locale)} class={link}>{privacy[locale].title}</a>}
     <a href={otherPath} hreflang={other} lang={other} class={link}>{t.otherLanguage.name}</a>
-    <a href={APP_URL} class={link}>{t.cta}</a>
+    <button type="button" disabled class="inline-flex min-h-11 cursor-not-allowed items-center font-bold opacity-60">{t.cta}</button>
   </div>
 </footer>

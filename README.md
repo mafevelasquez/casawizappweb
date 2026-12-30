@@ -1,6 +1,6 @@
 # casawizappweb
 
-Marketing website for [Casawiz](https://app.casawizapp.com), the shared household organizer. A static site in English (`/`) and Spanish (`/es/`), published on GitHub Pages.
+Marketing website for Casawiz, the shared household organizer. A static site in English (`/`) and Spanish (`/es/`), published on GitHub Pages.
 
 Built with [Astro](https://astro.build) 7, Tailwind CSS 4 and TypeScript. The pages ship no JavaScript of their own, no cookies and no trackers.
 
@@ -18,7 +18,7 @@ npm run preview  # serve dist/
 | To change | Edit |
 |---|---|
 | Wording | `src/i18n/en.ts` and `src/i18n/es.ts` (the build fails if a key is missing) |
-| App address, or invite-only ↔ open sign-ups | `src/config.ts` |
+| Coming soon, invite-only or open sign-ups | `src/config.ts` |
 | Privacy policy | `src/i18n/privacy.ts`; it is published only once `PRIVACY.operator` in `src/config.ts` is filled in |
 | Sections and layout | `src/components/Landing.astro`, `House.astro` |
 | Colors and type | `src/styles/global.css` |

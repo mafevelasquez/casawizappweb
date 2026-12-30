@@ -1,7 +1,7 @@
 ---
 import nunito from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import { APP_URL, homePath, sitePath, type Locale } from '../config';
+import { homePath, sitePath, type Locale } from '../config';
 import type { Messages } from '../i18n/en';
 
 interface Props { locale: Locale; t: Messages; title?: string; description?: string; path?: (locale: Locale) => string; index?: boolean }
@@ -13,7 +13,6 @@ const data = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'Casawiz',
-  url: APP_URL,
   description: t.meta.description,
   applicationCategory: 'LifestyleApplication',
   operatingSystem: 'Any (web browser)',

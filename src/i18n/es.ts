@@ -2,6 +2,7 @@ import { SIGNUPS } from '../config';
 import type { Messages } from './en';
 
 const open = SIGNUPS === 'open';
+const soon = SIGNUPS === 'soon';
 
 export const es: Messages = {
   meta: {
@@ -18,9 +19,11 @@ export const es: Messages = {
     title: 'La casa no debería depender de la memoria de una sola persona',
     text: 'Casawiz reúne las tareas, el presupuesto, los proyectos, las compras y las recetas de tu familia en un solo lugar. Todos ven qué hay que hacer y quién lo hace.',
     secondary: 'Ver qué incluye',
-    note: open
-      ? 'Entra con Google. Funciona en el navegador, sin instalar nada.'
-      : 'Entra con Google. Las cuentas nuevas necesitan el enlace de invitación de un hogar.',
+    note: soon
+      ? 'Próximamente'
+      : open
+        ? 'Entra con Google. Funciona en el navegador, sin instalar nada.'
+        : 'Entra con Google. Las cuentas nuevas necesitan el enlace de invitación de un hogar.',
     houseLabel: 'Secciones de Casawiz',
     phoneAlt:
       'Pantalla de inicio de Casawiz: el presupuesto del mes y las tareas de hoy, como sacar el reciclaje y regar las plantas.',
@@ -129,7 +132,9 @@ export const es: Messages = {
           }
         : {
             q: '¿Cualquiera puede registrarse?',
-            a: 'Todavía no. Por ahora, las personas nuevas necesitan un enlace de invitación de alguien que ya tenga un hogar en Casawiz. Si ya tienes cuenta, puedes entrar como siempre.',
+            a: soon
+              ? 'Todavía no. Casawiz estará disponible próximamente.'
+              : 'Todavía no. Por ahora, las personas nuevas necesitan un enlace de invitación de alguien que ya tenga un hogar en Casawiz. Si ya tienes cuenta, puedes entrar como siempre.',
           },
       {
         q: '¿Quién puede ver nuestra información?',
@@ -155,9 +160,11 @@ export const es: Messages = {
   },
   closing: {
     title: 'Que la casa esté en la lista de todos',
-    note: open
-      ? 'Entra con Google para crear tu hogar.'
-      : '¿Tienes cuenta o un enlace de invitación? Ya puedes entrar.',
+    note: soon
+      ? 'Próximamente'
+      : open
+        ? 'Entra con Google para crear tu hogar.'
+        : '¿Tienes cuenta o un enlace de invitación? Ya puedes entrar.',
   },
   footer: {
     text: 'Un organizador compartido para quienes viven contigo.',
