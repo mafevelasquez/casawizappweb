@@ -1,0 +1,41 @@
+---
+/** One page of the demo: a static copy of the app (its web/src/views), without its data or its server. */
+import '../../styles/demo.css';
+import { demoPath, type Locale } from '../../config';
+import type { DemoPage } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import { en } from '../../i18n/en';
+import { es } from '../../i18n/es';
+import Base from '../../layouts/Base.astro';
+import Budget from './Budget.astro';
+import Home from './Home.astro';
+import Household from './Household.astro';
+import Project from './Project.astro';
+import Projects from './Projects.astro';
+import Recipe from './Recipe.astro';
+import Recipes from './Recipes.astro';
+import Shell from './Shell.astro';
+import Shopping from './Shopping.astro';
+import Tasks from './Tasks.astro';
+
+interface Props { locale: Locale; page: DemoPage }
+const { locale, page } = Astro.props;
+const { project, recipe, section } = page;
+const t = locale === 'es' ? es : en;
+const d = demo[locale];
+const name = (project?.name ?? recipe?.title)?.[locale] ?? d.sections[section];
+const title = section === 'home' ? d.meta.title : `${name} | ${d.meta.suffix}`;
+---
+<Base {locale} {t} {title} description={d.meta.description} path={(l) => demoPath(l, page.path)} index={section === 'home'}>
+  <Shell {locale} {t} {page}>
+    {project ? <Project {locale} {project} />
+      : recipe ? <Recipe {locale} {recipe} />
+      : section === 'home' ? <Home {locale} />
+      : section === 'budget' ? <Budget {locale} />
+      : section === 'projects' ? <Projects {locale} />
+      : section === 'tasks' ? <Tasks {locale} />
+      : section === 'shopping' ? <Shopping {locale} />
+      : section === 'recipes' ? <Recipes {locale} />
+      : <Household {locale} />}
+  </Shell>
+</Base>

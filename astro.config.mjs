@@ -13,7 +13,8 @@ export default defineConfig({
   trailingSlash: 'always',
   i18n: { defaultLocale: 'en', locales: ['en', 'es'] },
   integrations: [
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }),
+    // Of the demo, only its first page is meant for search engines.
+    sitemap({ filter: (page) => !/\/demo\/.+/.test(page), i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }),
   ],
   vite: { plugins: [tailwindcss()] },
 });

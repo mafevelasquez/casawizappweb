@@ -1,0 +1,130 @@
+---
+import { ChevronLeft, ChevronRight, Minus, Plus, Repeat } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { CATEGORIES, demoFormat, INCOME, SPENDING, SPENT, TRANSACTIONS } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Header from './Header.astro';
+import Pretend from './Pretend.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = demo[locale];
+const b = d.budget;
+const { money, signedMoney, month, day } = demoFormat(locale);
+// Every bar shares one scale, so lengths can be compared, as in the app.
+const scale = Math.max(...SPENDING.flatMap((row) => [row.spent, row.limit]));
+const categories = [...SPENDING].sort((a, z) => a.name[locale].localeCompare(z.name[locale], locale));
+const totals = [[b.income, money(INCOME)], [b.spent, money(SPENT)], [b.left, signedMoney(INCOME - SPENT)]];
+const amount = (t: (typeof TRANSACTIONS)[number]) => `${t.category ? '−' : '+'}${money(t.amount)}`;
+const cell = 'py-2 pl-3 text-right tabular-nums';
+---
+<Header section="budget" title={d.sections.budget}>
+  <div class="flex items-center gap-1">
+    <Pretend class="app-link border border-[var(--line)] !px-0" aria-label={b.previous}><ChevronLeft aria-hidden="true" /></Pretend>
+    <p class="px-2 text-center font-semibold">{month}</p>
+    <Pretend class="app-link border border-[var(--line)] !px-0" aria-label={b.next}><ChevronRight aria-hidden="true" /></Pretend>
+  </div>
+</Header>
+
+<h2 class="sr-only">{b.totals}</h2>
+<dl class="mt-6 grid gap-4 sm:grid-cols-3">
+  {totals.map(([label, value], i) => (
+    <div class="app-card">
+      <dt class="app-label">{label}</dt>
+      <dd class="mt-1 text-[clamp(1.5rem,2.9vw,2rem)] leading-tight font-extrabold tabular-nums max-sm:text-[2rem]">{value}</dd>
+      {i === 2 && <dd class="app-hint mt-1">{b.moreIn} · {b.count(TRANSACTIONS.length)}</dd>}
+    </div>
+  ))}
+</dl>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+  <div class="min-w-0 space-y-6">
+    <section class="app-card">
+      <h2 class="app-section">{b.add}</h2>
+      <p class="app-hint mt-1">{b.addHint}</p>
+      <div class="mt-3 flex flex-wrap gap-3">
+        <Pretend class="app-btn primary flex-1"><Minus class="size-5 shrink-0" aria-hidden="true" />{b.addExpense}</Pretend>
+        <Pretend class="app-btn flex-1"><Plus class="size-5 shrink-0" aria-hidden="true" />{b.addIncome}</Pretend>
+      </div>
+    </section>
+
+    <section class="app-card group">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="app-section">{b.chart}</h2>
+        <label class="app-link"><input type="checkbox" autocomplete="off" class="size-5 cursor-pointer accent-teal" />{b.asTable}</label>
+      </div>
+      <div class="group-has-checked:hidden">
+        <p class="app-hint mt-1 flex items-center gap-2"><span aria-hidden="true" class="ml-1.5 h-3 border-l-[1.5px] border-dashed border-muted"></span>{b.monthlyLimit}</p>
+        <ul class="mt-4 space-y-4">
+          {SPENDING.map((row) => (
+            <li>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3"><span>{row.name[locale]}</span><span class="tabular-nums">{money(row.spent)} <span class="text-muted">{b.of(money(row.limit))}</span></span></div>
+              <div aria-hidden="true" class="relative mt-2 h-3.5">
+                <div class="absolute inset-0 rounded-full bg-sand"></div>
+                <div class:list={['absolute inset-y-0 left-0 rounded-r-[4px]', row.near ? 'border-[1.5px] border-[hsl(40_100%_32%)] bg-lamp' : 'bg-teal']} style={`width:${(100 * row.spent) / scale}%`}></div>
+                <div class="absolute -inset-y-1 border-l-[1.5px] border-dashed border-muted" style={`left:calc(${(100 * row.limit) / scale}% - 0.75px)`}></div>
+              </div>
+              <p class="app-hint mt-1">{row.near ? b.almost(money(row.left)) : b.remaining(money(row.left))}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mt-4 hidden overflow-x-auto group-has-checked:block">
+        <table class="w-full text-left text-base">
+          <thead class="text-muted"><tr class="border-b border-sand"><th scope="col" class="py-2">{b.category}</th><th scope="col" class={cell}>{b.spent}</th><th scope="col" class={cell}>{b.limit}</th><th scope="col" class={cell}>{b.remainder}</th></tr></thead>
+          <tbody>{SPENDING.map((row) => <tr class="border-b border-sand"><th scope="row" class="py-2 font-normal">{row.name[locale]}</th><td class={cell}>{money(row.spent)}</td><td class={cell}>{money(row.limit)}</td><td class={cell}>{money(row.left)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="app-section">{b.transactions}</h2>
+      <ul class="app-list mt-3">
+        {TRANSACTIONS.map((t) => (
+          <li class="flex flex-wrap items-center gap-x-3 px-4 py-3">
+            <div class="min-w-[min(9rem,100%)] flex-1">
+              <p>{t.note[locale]}</p>
+              <p class="app-hint mt-0.5">
+                {[day(t.day), t.category && CATEGORIES[t.category].name[locale], t.paid && b.paid[t.paid]].filter(Boolean).join(' · ')}
+                {t.monthly && <span class="whitespace-nowrap"> · <Repeat class="inline size-4" aria-hidden="true" /> {b.monthly}</span>}
+              </p>
+            </div>
+            <p class="font-bold tabular-nums"><span class="sr-only">{t.category ? b.expense : b.income} </span>{amount(t)}</p>
+            <Pretend class="app-link ml-auto">{d.common.edit}<span class="sr-only">{t.note[locale]}, {day(t.day)}</span></Pretend>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <div class="min-w-0 space-y-6">
+    <section class="app-card">
+      <h2 class="app-section">{b.everyMonth}</h2>
+      <p class="app-hint mt-1">{b.everyMonthHint}</p>
+      <ul class="mt-3 divide-y divide-sand">
+        {TRANSACTIONS.filter((t) => t.monthly).map((t) => (
+          <li class="flex flex-wrap items-center gap-x-3 py-2">
+            <div class="flex-1"><p class="font-semibold">{t.note[locale]}</p><p class="app-hint">{b.onDay(t.day)}</p></div>
+            <p class="font-bold tabular-nums">{amount(t)}</p>
+            <Pretend class="app-link">{b.stop}<span class="sr-only">{t.note[locale]}</span></Pretend>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="app-card">
+      <h2 class="app-section">{b.categories}</h2>
+      <p class="app-hint mt-1">{b.categoriesHint}</p>
+      <ul class="mt-3 divide-y divide-sand">
+        {categories.map((row) => (
+          <li class="flex flex-wrap items-center gap-x-3 py-2">
+            <span class="min-w-32 flex-1 font-semibold">{row.name[locale]}</span><span class="app-hint tabular-nums">{b.perMonth(money(row.limit))}</span>
+            <span class="ml-auto flex">
+              <Pretend class="app-link">{d.common.edit}<span class="sr-only">{row.name[locale]}</span></Pretend>
+              <Pretend class="app-link danger">{d.common.delete}<span class="sr-only">{row.name[locale]}</span></Pretend>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</div>

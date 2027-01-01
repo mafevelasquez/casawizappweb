@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../../config';
+import { demoFormat, HOUSEHOLD, ME, MEMBERS } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Header from './Header.astro';
+import Pretend from './Pretend.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = demo[locale];
+const { fullDay } = demoFormat(locale);
+---
+<Header section="household" title={HOUSEHOLD[locale]} text={d.household.own} />
+<section class="app-card mt-8">
+  <h2 class="app-section">{d.household.members} <span class="font-normal text-muted">({MEMBERS.length})</span></h2>
+  <ul class="mt-4 divide-y divide-sand">
+    {MEMBERS.map((member) => (
+      <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div><p class="font-semibold">{member.name} {member.name === ME && <span class="text-muted">{d.household.you}</span>}</p><p class="app-hint">{d.household.joined(fullDay(member.joined))}</p></div>
+        <span class="app-chip">{member.owner ? d.household.owner : d.household.member}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+<section class="app-card mt-6">
+  <h2 class="app-section">{d.household.invite}</h2>
+  <p class="app-hint mt-1">{d.household.inviteHint}</p>
+  <Pretend class="app-btn primary mt-4">{d.household.createLink}</Pretend>
+</section>

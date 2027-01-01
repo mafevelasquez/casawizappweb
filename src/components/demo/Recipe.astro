@@ -1,0 +1,38 @@
+---
+import { ChevronLeft, ShoppingBasket } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { demoFormat, type DemoRecipe } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Pretend from './Pretend.astro';
+
+interface Props { locale: Locale; recipe: DemoRecipe }
+const { locale, recipe } = Astro.props;
+const d = demo[locale];
+const { link, minutes } = demoFormat(locale);
+const facts = [
+  [d.recipes.serves, recipe.serves],
+  [d.recipes.prep, minutes(recipe.prep)],
+  [d.recipes.cook, minutes(recipe.cook)],
+  [d.recipes.total, minutes(recipe.prep + recipe.cook)],
+];
+---
+<nav aria-label={d.common.breadcrumb}><a href={link('recipes/')} class="app-link -ml-2"><ChevronLeft class="size-5" aria-hidden="true" />{d.sections.recipes}</a></nav>
+<header class="mt-2 flex flex-wrap items-start justify-between gap-3">
+  <h1 class="app-title min-w-0">{recipe.title[locale]}</h1>
+  <div class="flex flex-wrap gap-2"><Pretend class="app-btn">{d.common.edit}</Pretend><Pretend class="app-btn danger">{d.common.delete}</Pretend></div>
+</header>
+<dl class="mt-3 flex flex-wrap gap-x-6 gap-y-1">{facts.map(([label, value]) => <div class="flex gap-1.5"><dt class="text-muted">{label}</dt><dd class="font-semibold">{value}</dd></div>)}</dl>
+<ul aria-label={d.recipes.tags} class="mt-3 flex flex-wrap gap-1.5">{recipe.tags.map((tag) => <li class="app-chip">{tag[locale]}</li>)}</ul>
+<Pretend class="app-btn primary mt-6"><ShoppingBasket size={22} aria-hidden="true" />{d.recipes.toShopping}</Pretend>
+<div class="mt-6 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+  <section>
+    <h2 class="app-section">{d.recipes.ingredients}</h2>
+    <ul class="mt-2 list-disc space-y-2 pl-6">{recipe.ingredients.map((item) => <li>{item[locale]}</li>)}</ul>
+  </section>
+  <section>
+    <h2 class="app-section">{d.recipes.method}</h2>
+    <ol class="mt-2 space-y-4">
+      {recipe.steps.map((step, i) => <li class="flex gap-3"><span aria-hidden="true" class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-recipes font-bold text-recipes-ink">{i + 1}</span><span class="min-w-0">{step[locale]}</span></li>)}
+    </ol>
+  </section>
+</div>

@@ -14,7 +14,7 @@
 | Dinner turns into a shopping list | Recipe and shopping screenshots |
 | A budget for people who never kept one | Budget screenshot |
 
-**Goal and action.** One action: open Casawiz.
+**Goal and action.** One action: open Casawiz. Until sign-ups open, the demo (`/demo/`) is what visitors can use; it is always labelled as a demo.
 
 ## Requirements
 

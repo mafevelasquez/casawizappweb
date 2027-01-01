@@ -1,0 +1,8 @@
+---
+import DemoPage from '../../../components/demo/DemoPage.astro';
+import { demoStaticPaths, type DemoPage as Page } from '../../../demo-data';
+
+export const getStaticPaths = () => demoStaticPaths();
+interface Props { page: Page }
+---
+<DemoPage locale="es" page={Astro.props.page} />

@@ -1,0 +1,10 @@
+---
+import type { Section } from '../../demo-data';
+import { SECTION_STYLE } from './sections';
+interface Props { section: Section; large?: boolean }
+const { section, large = false } = Astro.props;
+const { icon: Icon, badge } = SECTION_STYLE[section];
+---
+<span aria-hidden="true" class:list={['inline-flex shrink-0 items-center justify-center', badge, large ? 'size-14 rounded-2xl' : 'size-10 rounded-xl']}>
+  <Icon size={large ? 30 : 22} />
+</span>

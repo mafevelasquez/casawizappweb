@@ -1,0 +1,14 @@
+---
+import type { Locale } from '../../config';
+import { allTasks, type DemoProject } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+interface Props { locale: Locale; project: DemoProject; class?: string }
+const { locale, project, class: cls } = Astro.props;
+const tasks = allTasks(project);
+const done = tasks.filter((task) => task.done).length;
+const percent = Math.round((done / tasks.length) * 100);
+---
+<div class:list={['flex flex-wrap items-center gap-x-3 gap-y-1', cls]}>
+  <div aria-hidden="true" class="h-2.5 min-w-24 flex-1 overflow-hidden rounded-full bg-sand"><div class="h-full rounded-full bg-teal" style={`width:${percent}%`}></div></div>
+  <span class="app-hint tabular-nums">{percent}% · {done}{demo[locale].projects.ofDone(tasks.length)}</span>
+</div>

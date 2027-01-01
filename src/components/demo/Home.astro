@@ -1,0 +1,76 @@
+---
+import { ArrowRight, Minus, Plus, TriangleAlert } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { demoFormat, HOUSEHOLD, ME, OPEN_TASKS, PROJECTS, RECIPES, SHOPPING, SPENDING, when } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Badge from './Badge.astro';
+import Pretend from './Pretend.astro';
+import Progress from './Progress.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = demo[locale];
+const { link, money, month, day } = demoFormat(locale);
+const due = (which: string) => OPEN_TASKS.filter((task) => task.day !== undefined && when(task.day) === which);
+const overdue = due('overdue');
+const toBuy = SHOPPING.flatMap((group) => group.items);
+const title = 'flex min-h-11 items-center gap-3 hover:underline';
+---
+<h1 class="app-title">{d.home.hello(ME)}</h1>
+<p class="app-hint mt-1">{d.home.intro(HOUSEHOLD[locale])}</p>
+
+<section class="app-card mt-6">
+  <h2 class="app-section"><a href={link('budget/')} class={title}><Badge section="budget" />{d.home.budget(month)}</a></h2>
+  <div class="mt-3 grid gap-x-8 gap-y-4 lg:grid-cols-2">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] content-start gap-3">
+      <Pretend class="app-btn primary !px-3"><Minus class="size-5 shrink-0" aria-hidden="true" />{d.budget.addExpense}</Pretend>
+      <Pretend class="app-btn !px-3"><Plus class="size-5 shrink-0" aria-hidden="true" />{d.budget.addIncome}</Pretend>
+    </div>
+    <div>
+      <h3 class="app-label">{d.home.limits}</h3>
+      <ul class="mt-1 space-y-1">
+        {SPENDING.filter((row) => row.near).map((row) => (
+          <li class="flex flex-wrap items-baseline justify-between gap-x-3"><span>{row.name[locale]}</span><span class="app-hint tabular-nums">{d.budget.almost(money(row.left))}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="mt-4 grid gap-4 md:grid-cols-2">
+  <section class="app-card min-w-0">
+    <h2 class="app-section"><a href={link('tasks/')} class={title}><Badge section="tasks" />{d.home.today}</a></h2>
+    <div class="mt-2 border-b border-sand pb-2">
+      <h3 class="flex min-h-11 items-center gap-2 font-bold text-[var(--danger)]"><TriangleAlert class="size-5" aria-hidden="true" />{d.home.overdue(overdue.length)}</h3>
+      <ul>
+        {overdue.map((task) => (
+          <li><label class="app-tick"><input type="checkbox" class="app-check" autocomplete="off" /><span class="min-w-0"><span class="title block font-semibold">{task.title[locale]}</span><span class="block text-base text-[var(--danger)]">{d.tasks.overdueOn(day(task.day!))}</span></span></label></li>
+        ))}
+      </ul>
+    </div>
+    <ul class="mt-2 divide-y divide-sand">
+      {due('today').map((task) => (
+        <li><label class="app-tick"><input type="checkbox" class="app-check" autocomplete="off" /><span class="title min-w-0 font-semibold">{task.title[locale]}</span></label></li>
+      ))}
+    </ul>
+    <a href={link('tasks/')} class="app-row mt-2 border-t border-sand pt-2">{d.home.assigned(OPEN_TASKS.filter((task) => task.who === ME).length)}<ArrowRight class="size-5" aria-hidden="true" /></a>
+  </section>
+
+  <section class="app-card min-w-0">
+    <h2 class="app-section"><a href={link('projects/')} class={title}><Badge section="projects" />{d.sections.projects}</a></h2>
+    <ul class="mt-2 space-y-2">
+      {PROJECTS.map((project) => <li><a href={link(`projects/${project.id}/`)} class="app-row">{project.name[locale]}</a><Progress {locale} {project} /></li>)}
+    </ul>
+  </section>
+
+  <section class="app-card min-w-0">
+    <h2 class="app-section"><a href={link('shopping/')} class={title}><Badge section="shopping" />{d.sections.shopping}</a></h2>
+    <p class="mt-3"><span class="text-[2rem] leading-tight font-extrabold">{toBuy.length}</span> {d.home.toBuy}</p>
+    <p class="app-hint line-clamp-2">{toBuy.map((item) => item.name[locale]).join(', ')}</p>
+  </section>
+
+  <section class="app-card min-w-0">
+    <h2 class="app-section"><a href={link('recipes/')} class={title}><Badge section="recipes" />{d.home.recipes}</a></h2>
+    <ul class="mt-2">{RECIPES.slice(0, 3).map((recipe) => <li><a href={link(`recipes/${recipe.id}/`)} class="app-row">{recipe.title[locale]}</a></li>)}</ul>
+  </section>
+</div>

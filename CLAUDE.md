@@ -20,10 +20,12 @@ There are no tests and no linter; `npm run build` is the only check, and it is w
 
 **Pages are thin.** Each file in `src/pages` only passes a `locale` to a shared component (`Landing.astro`, `PrivacyPage.astro`), which picks its texts and renders inside `layouts/Base.astro` (head, canonical, hreflang, link previews). Never fork markup per language.
 
+**Demo.** `/demo/` and `/es/demo/` are a static copy of the app's screens (`src/components/demo`, one component per app view), without its data or server. `src/demo-data.ts` holds the made-up household for both languages, computes its totals and lists the pages; `src/i18n/demo.ts` has the wording, copied from the app. When the app's screens change, update these by hand. It has no JavaScript: filters are radio buttons, live counts are CSS (`src/styles/demo.css`, at most 8 numbered checkboxes a page) and pop-ups use `popover`. Anything that would change data is a `Pretend` button that opens the "only a demo" note; do not add real text fields or forms, because the privacy policy says the site has none. Only the demo's first page is indexed.
+
 **Translations.** `src/i18n/en.ts` defines the `Messages` type (`typeof en`) and `es.ts` must satisfy it, so a missing key fails the build. Array lengths are not checked: `everyone.items` is matched by index to `everyoneIcons` in `Landing.astro`, and both languages must have the same items.
 
 **`src/config.ts` holds product facts that change the output:**
-- `SIGNUPS` (`'soon' | 'invite' | 'open'`) must match how people can really get in; `'soon'` shows "Coming soon". It switches the call to action, hero note, first steps, FAQ and closing note in both language files; edit every branch when changing that wording.
+- `SIGNUPS` (`'soon' | 'invite' | 'open'`) must match how people can really get in; `'soon'` shows "Coming soon" and points to the demo. It switches the call to action, hero note, first steps, FAQ and closing note in both language files; edit every branch when changing that wording.
 - `PRIVACY.operator`: while empty, the privacy pages and footer link are left out of the build (`getStaticPaths` returns nothing) but still show in `npm run dev`. That is why those routes are the dynamic files `[privacy].astro` and `es/[privacidad].astro`.
 
 **Links and base path.** The site is served under `/casawizappweb` by default, and the deploy workflow sets `SITE_URL` and `BASE_PATH` from the GitHub Pages settings, so a custom domain needs no code change. Build internal links with `sitePath`, `homePath` or `privacyPath` from `src/config.ts`, never a hardcoded `/…`. `trailingSlash` is `'always'`.

@@ -1,0 +1,26 @@
+---
+import { Plus } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { demoFormat, RECIPES } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Field from './Field.astro';
+import Header from './Header.astro';
+import Pretend from './Pretend.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = demo[locale];
+const { link, minutes } = demoFormat(locale);
+---
+<Header section="recipes" title={d.sections.recipes}><Pretend class="app-btn primary"><Plus class="size-5" aria-hidden="true" />{d.recipes.add}</Pretend></Header>
+<Field label={d.recipes.search} value={d.recipes.example} class="mt-6" />
+<p class="app-hint mt-4">{d.recipes.count(RECIPES.length)}</p>
+<ul class="mt-2 grid gap-4 sm:grid-cols-2">
+  {RECIPES.map((recipe) => (
+    <li class="app-card">
+      <h2 class="app-section"><a href={link(`recipes/${recipe.id}/`)} class="-my-2 flex min-h-11 items-center hover:underline">{recipe.title[locale]}</a></h2>
+      <p class="app-hint mt-1">{minutes(recipe.prep + recipe.cook)} · {d.recipes.servesN(recipe.serves)}</p>
+      <ul aria-label={d.recipes.tags} class="mt-2 flex flex-wrap gap-1.5">{recipe.tags.map((tag) => <li class="app-chip">{tag[locale]}</li>)}</ul>
+    </li>
+  ))}
+</ul>

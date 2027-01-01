@@ -13,14 +13,14 @@ export const es: Messages = {
   },
   skip: 'Ir al contenido',
   nav: { label: 'Principal', features: 'Qué incluye', start: 'Cómo empezar', faq: 'Preguntas' },
+  demo: 'Probar la demo',
   otherLanguage: { name: 'English', label: 'View this page in English' },
   cta: open ? 'Crear mi hogar' : 'Abrir Casawiz',
   hero: {
     title: 'La casa no debería depender de la memoria de una sola persona',
     text: 'Casawiz reúne las tareas, el presupuesto, los proyectos, las compras y las recetas de tu familia en un solo lugar. Todos ven qué hay que hacer y quién lo hace.',
-    secondary: 'Ver qué incluye',
     note: soon
-      ? 'Próximamente'
+      ? 'Próximamente. Mientras tanto, recorre la demo.'
       : open
         ? 'Entra con Google. Funciona en el navegador, sin instalar nada.'
         : 'Entra con Google. Las cuentas nuevas necesitan el enlace de invitación de un hogar.',
@@ -69,7 +69,7 @@ export const es: Messages = {
   },
   projects: {
     title: 'Trabajos grandes, en pasos que puedes ir marcando',
-    text: 'Un jardín, una mudanza, un cumpleaños. Divídelo en tareas y subtareas, repártelas y mira cómo se llena la barra.',
+    text: 'Un jardín, una mudanza, un gran almuerzo familiar. Divídelo en tareas y subtareas, repártelas y mira cómo se llena la barra.',
     alt: 'Un proyecto llamado Renovar el jardín, a la mitad, con su lista de tareas.',
   },
   assistant: {
@@ -161,7 +161,7 @@ export const es: Messages = {
   closing: {
     title: 'Que la casa esté en la lista de todos',
     note: soon
-      ? 'Próximamente'
+      ? 'Próximamente. Mientras tanto, recorre la demo.'
       : open
         ? 'Entra con Google para crear tu hogar.'
         : '¿Tienes cuenta o un enlace de invitación? Ya puedes entrar.',

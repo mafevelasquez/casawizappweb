@@ -1,0 +1,38 @@
+---
+import { Pencil } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { demoFormat, isTomorrow, ME, when, type DemoProject, type DemoTask } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Pretend from './Pretend.astro';
+
+interface Props { locale: Locale; task: DemoTask; project?: DemoProject; parent?: DemoTask; box?: number; views?: string }
+const { locale, task, project, parent, box, views } = Astro.props;
+const d = demo[locale];
+const { link, day } = demoFormat(locale);
+const due = task.day === undefined ? undefined : when(task.day);
+---
+<li data-in={views} class:list={['app-list', parent && 'ml-4 border-l-4 border-l-projects-ink sm:ml-10']}>
+  <div class="flex items-start gap-1 py-1 pr-2 pl-4">
+    <div class="min-w-0 flex-1">
+      <label class="app-tick">
+        <input type="checkbox" class="app-check" id={box ? `box-${box}` : undefined} checked={task.done} autocomplete="off" />
+        <span class="title min-w-0 font-semibold">{parent && <span class="sr-only">{d.projects.subtaskOf(parent.title[locale])}</span>}{task.title[locale]}</span>
+      </label>
+      {(due || task.who || task.doing || task.notes || project) && (
+        <div class="-mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 pb-2 pl-10 text-base text-muted">
+          {due && (
+            <span class:list={[due === 'overdue' && 'font-bold text-[var(--danger)]', due === 'today' && 'font-bold text-teal']}>
+              {due === 'overdue' ? d.tasks.overdueOn(day(task.day!)) : due === 'today' ? d.tasks.today : isTomorrow(task.day!) ? d.tasks.tomorrow : day(task.day!)}
+            </span>
+          )}
+          {task.doing && <span>{d.tasks.doing}</span>}
+          {task.who && <span><span class="sr-only">{d.tasks.assignedTo}</span>{task.who === ME ? d.tasks.you : task.who}</span>}
+          {task.notes && <span>{d.tasks.notes}</span>}
+          {project && <a href={link(`projects/${project.id}/`)} class="-my-2.5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-ink"><span class="sr-only">{d.tasks.project}</span>{project.name[locale]}</a>}
+        </div>
+      )}
+    </div>
+    <Pretend class="app-link shrink-0"><Pencil class="size-[18px]" aria-hidden="true" /><span class="max-sm:sr-only">{d.common.edit}</span><span class="sr-only">{task.title[locale]}</span></Pretend>
+  </div>
+  <slot />
+</li>

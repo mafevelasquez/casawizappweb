@@ -1,0 +1,103 @@
+---
+/** What surrounds every demo page: the demo notice, the app's top bar and menus, and its pop-ups. */
+import { ArrowLeft, ChevronDown, Ellipsis, Languages, LogOut, Settings, X } from '@lucide/astro';
+import { homePath, type Locale } from '../../config';
+import { demoFormat, HOUSEHOLD, type DemoPage } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import type { Messages } from '../../i18n/en';
+import Logo from '../Logo.astro';
+import Badge from './Badge.astro';
+import Pretend from './Pretend.astro';
+import { BAR, MORE, NAV, SECTION_STYLE, sectionPath } from './sections';
+
+interface Props { locale: Locale; t: Messages; page: DemoPage }
+const { locale, t, page } = Astro.props;
+const d = demo[locale];
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const { link } = demoFormat(locale);
+const inMore = MORE.includes(page.section);
+// On a project's or recipe's own page the menu still marks its section.
+const current = (section: string) => (section === page.section ? (page.path === sectionPath(page.section) ? 'page' : 'true') : undefined);
+---
+<div class="flex min-h-svh flex-col leading-normal">
+  <a href="#main" class="sr-only z-30 rounded-xl bg-teal font-bold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:px-5 focus:py-3">{t.skip}</a>
+
+  <aside class="bg-teal-deep text-white">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-x-6 px-4 py-1 text-base leading-tight sm:px-6">
+      <p class="py-1">{d.banner.text}</p>
+      <a href={homePath(locale)} class="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-bold underline underline-offset-4"><ArrowLeft class="size-5" aria-hidden="true" />{d.banner.exit}</a>
+    </div>
+  </aside>
+
+  <header class="bg-white">
+    <div class="mx-auto flex w-full max-w-6xl items-center gap-x-2 px-4 py-2 sm:gap-x-4 sm:px-6">
+      <span class="flex items-center gap-2 text-[1.375rem] font-extrabold"><Logo class="size-8" /><span class="max-lg:sr-only">Casawiz</span></span>
+      <Pretend class="app-field max-w-60 flex-1 font-semibold">
+        <span class="min-w-0 truncate"><span class="sr-only">{d.shell.household}: </span>{HOUSEHOLD[locale]}</span><ChevronDown class="size-5 shrink-0" aria-hidden="true" />
+      </Pretend>
+      <a href={demoFormat(other).link(page.path)} hreflang={other} lang={other} class="app-link ml-auto max-sm:px-0"><Languages class="size-5" aria-hidden="true" />{t.otherLanguage.name}</a>
+      <a href={link('household/')} aria-current={current('household')} class:list={['app-link max-md:hidden', page.section === 'household' && [SECTION_STYLE.household.badge, 'underline']]}><SECTION_STYLE.household.icon class="size-5" aria-hidden="true" />{d.sections.household}</a>
+      <Pretend class="app-link max-md:hidden"><Settings class="size-5" aria-hidden="true" />{d.shell.settings}</Pretend>
+      <Pretend class="app-link max-lg:hidden"><LogOut class="size-5" aria-hidden="true" />{d.shell.signOut}</Pretend>
+    </div>
+  </header>
+
+  <nav aria-label={d.shell.sections} class="sticky top-0 z-10 border-b border-sand bg-white max-md:hidden">
+    <ul class="mx-auto flex w-full max-w-6xl justify-between gap-1 px-4 py-2 sm:px-6">
+      {NAV.map((section) => {
+        const { icon: Icon, badge } = SECTION_STYLE[section];
+        return (
+          <li>
+            <a href={link(sectionPath(section))} aria-current={current(section)} class:list={['flex min-h-12 flex-col items-center justify-center gap-x-2 rounded-xl px-2 py-1 text-base font-bold lg:flex-row lg:px-3', section === page.section ? [badge, 'underline decoration-2 underline-offset-4'] : 'text-muted hover:bg-sand hover:text-ink']}>
+              <Icon size={22} aria-hidden="true" />{d.sections[section]}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-10 sm:px-6 sm:pt-8"><slot /></main>
+
+  <div class="h-24 shrink-0 md:hidden" aria-hidden="true"></div>
+  <nav aria-label={d.shell.sections} class="fixed inset-x-0 bottom-0 z-10 border-t border-sand bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+    <ul class="mx-auto flex max-w-lg">
+      {BAR.map((section) => {
+        const { icon: Icon, badge } = SECTION_STYLE[section];
+        const here = section === page.section;
+        return (
+          <li class="min-w-0 flex-auto">
+            <a href={link(sectionPath(section))} aria-current={current(section)} class:list={['flex min-h-16 flex-col items-center justify-center font-bold', here ? 'text-ink' : 'text-muted']}>
+              <span class:list={['flex h-8 w-full max-w-12 items-center justify-center rounded-full', here && badge]}><Icon aria-hidden="true" /></span>
+              <span class:list={['text-[min(1rem,4.6vw)] leading-tight', here && 'underline']}>{section === 'budget' ? d.budgetShort : d.sections[section]}</span>
+            </a>
+          </li>
+        );
+      })}
+      <li class="min-w-0 flex-auto">
+        <button type="button" popovertarget="demo-more" aria-haspopup="dialog" class:list={['flex min-h-16 w-full cursor-pointer flex-col items-center justify-center font-bold', inMore ? 'text-ink' : 'text-muted']}>
+          <span class:list={['flex h-8 w-full max-w-12 items-center justify-center rounded-full', inMore && 'bg-sand']}><Ellipsis aria-hidden="true" /></span>
+          <span class:list={['text-[min(1rem,4.6vw)] leading-tight', inMore && 'underline']}>{d.shell.more}</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div id="demo-more" popover role="dialog" aria-labelledby="demo-more-title" class="app-sheet">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="demo-more-title" class="app-section">{d.shell.more}</h2>
+      <button type="button" autofocus popovertarget="demo-more" popovertargetaction="hide" aria-label={d.shell.close} class="app-link"><X aria-hidden="true" /></button>
+    </div>
+    <ul class="mt-2">
+      {MORE.map((section) => (
+        <li><a href={link(sectionPath(section))} aria-current={current(section)} class:list={['flex min-h-14 items-center gap-3 rounded-xl px-2 font-bold hover:bg-sand', section === page.section && 'bg-sand']}><Badge {section} />{d.sections[section]}</a></li>
+      ))}
+    </ul>
+  </div>
+
+  <div id="demo-note" popover role="dialog" aria-labelledby="demo-note-title" aria-describedby="demo-note-text" class="app-sheet">
+    <h2 id="demo-note-title" class="app-section">{d.note.title}</h2>
+    <p id="demo-note-text" class="mt-2">{d.note.text}</p>
+    <button type="button" autofocus popovertarget="demo-note" popovertargetaction="hide" class="app-btn primary mt-5 w-full">{d.note.close}</button>
+  </div>
+</div>

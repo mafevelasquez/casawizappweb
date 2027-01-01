@@ -1,0 +1,18 @@
+---
+import { Plus } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { demo } from '../../i18n/demo';
+import Field from './Field.astro';
+import Pretend from './Pretend.astro';
+interface Props { locale: Locale; example?: string }
+const { locale, example } = Astro.props;
+const d = demo[locale];
+---
+<div class="app-card flex flex-col gap-3 lg:flex-row lg:items-end">
+  <Field label={d.tasks.new} value={example ?? d.tasks.example} class="min-w-0 flex-1" />
+  <div class="flex flex-wrap gap-3 lg:w-96 lg:flex-nowrap">
+    <Field label={d.tasks.due} value={d.tasks.noDate} kind="date" class="min-w-0 flex-[3_1_9.5rem]" />
+    <Field label={d.tasks.for} value={d.tasks.anyone} kind="select" class="min-w-0 flex-[2_1_7rem]" />
+  </div>
+  <Pretend class="app-btn primary"><Plus class="size-5" aria-hidden="true" />{d.common.add}</Pretend>
+</div>

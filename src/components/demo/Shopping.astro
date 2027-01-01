@@ -1,0 +1,64 @@
+---
+import { Plus, Tags, X } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { SHOPPING } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Field from './Field.astro';
+import Header from './Header.astro';
+import Pretend from './Pretend.astro';
+import Tally from './Tally.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = demo[locale];
+const colors = {
+  market: { chip: 'bg-budget text-budget-ink', dot: 'bg-budget-ink', edge: 'border-l-8 border-l-budget-ink' },
+  pharmacy: { chip: 'bg-shopping text-shopping-ink', dot: 'bg-shopping-ink', edge: 'border-l-8 border-l-shopping-ink' },
+  none: { chip: 'bg-sand text-muted', dot: undefined, edge: undefined },
+};
+// By name, as in the app, with the ungrouped items last. Every item gets its checkbox's number.
+let box = 0;
+const groups = [...SHOPPING]
+  .sort((a, b) => Number(!a.name) - Number(!b.name) || (a.name?.[locale] ?? '').localeCompare(b.name?.[locale] ?? '', locale))
+  .map((group) => ({ id: group.id, name: group.name?.[locale] ?? d.shopping.none, ...colors[group.id], items: group.items.map((item) => ({ ...item, box: ++box })) }));
+const tabs = [{ id: 'all', name: d.shopping.all, dot: undefined, items: groups.flatMap((group) => group.items) }, ...groups];
+---
+<Header section="shopping" title={d.shopping.title} text={d.shopping.intro} />
+<div class="mt-6 flex gap-2">
+  <Field label={d.shopping.add} hideLabel value={d.shopping.add} class="min-w-0 flex-1" />
+  <Pretend class="app-btn primary"><Plus class="size-5" aria-hidden="true" />{d.common.add}</Pretend>
+</div>
+<div class="app-filter">
+  <fieldset class="mt-6">
+    <legend class="sr-only">{d.shopping.groups}</legend>
+    <div class="flex flex-wrap gap-2">
+      {tabs.map((tab) => (
+        <label class="app-pill">
+          <input type="radio" name="group" value={tab.id} checked={tab.id === 'all'} autocomplete="off" class="sr-only" />
+          {tab.dot && <span aria-hidden="true" class:list={['size-4 shrink-0 rounded-full ring-2 ring-white', tab.dot]}></span>}
+          <span>{tab.name} <span aria-hidden="true">(<Tally boxes={tab.items.map((item) => item.box)} />)</span></span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <Pretend class="app-link mt-2 -ml-2"><Tags class="size-5" aria-hidden="true" />{d.shopping.editGroups}</Pretend>
+  <div class="mt-6 space-y-6">
+    {groups.map((group) => (
+      <section data-in={group.id} aria-labelledby={`group-${group.id}`}>
+        <h2 id={`group-${group.id}`} class="mb-2 flex text-lg leading-normal tracking-normal"><span class:list={['rounded-full px-4 py-1 font-bold', group.chip]}>{group.name}</span></h2>
+        <ul class:list={['app-list', group.edge]}>
+          {group.items.map((item) => (
+            <li class="flex items-center pr-1 pl-4">
+              <label class="app-tick min-w-0 flex-1">
+                <input type="checkbox" id={`box-${item.box}`} class="app-check" autocomplete="off" />
+                <span class="min-w-0 font-semibold"><span class="title">{item.name[locale]}</span>{item.recipe && <span class="app-hint block font-normal">{d.shopping.for}{item.recipe[locale]}</span>}</span>
+              </label>
+              <Pretend class="app-link">{d.common.edit}<span class="sr-only">{item.name[locale]}</span></Pretend>
+              <Pretend class="app-link" aria-label={`${d.common.remove} ${item.name[locale]}`}><X size={22} aria-hidden="true" /></Pretend>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>

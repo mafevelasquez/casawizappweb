@@ -34,3 +34,6 @@ export const PRIVACY_PUBLISHED = PRIVACY.operator !== '';
 
 const PRIVACY_SLUG = { en: 'privacy/', es: 'es/privacidad/' };
 export const privacyPath = (locale: Locale): string => sitePath(PRIVACY_SLUG[locale]);
+
+/** A page of the demo (src/demo-data.ts); `page` is '' or ends in a slash. */
+export const demoPath = (locale: Locale, page = ''): string => `${homePath(locale)}demo/${page}`;

@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../../config';
+import { demoFormat, FINISHED_PROJECT, PROJECTS } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Field from './Field.astro';
+import Header from './Header.astro';
+import Pretend from './Pretend.astro';
+import Progress from './Progress.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = demo[locale];
+const { link } = demoFormat(locale);
+---
+<Header section="projects" title={d.sections.projects} text={d.projects.intro} />
+<div class="app-card mt-6 grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
+  <Field label={d.projects.new} value={d.projects.example} class="min-w-0" />
+  <Field label={d.projects.description} value="" class="min-w-0"><span class="font-normal"> {d.common.optional}</span></Field>
+  <Pretend class="app-btn primary">{d.common.create}</Pretend>
+</div>
+<ul class="mt-6 grid gap-4 sm:grid-cols-2">
+  {PROJECTS.map((project) => (
+    <li class="app-card flex flex-col gap-3">
+      <h2 class="app-section"><a href={link(`projects/${project.id}/`)} class="-my-2 flex min-h-11 items-center hover:underline">{project.name[locale]}</a></h2>
+      <p class="app-hint">{project.text[locale]}</p>
+      <Progress {locale} {project} class="mt-auto" />
+    </li>
+  ))}
+</ul>
+<details class="mt-6">
+  <summary class="app-link list-none [&::-webkit-details-marker]:hidden">{d.projects.completed(1)}</summary>
+  <p class="app-list mt-3 flex min-h-12 items-center justify-between gap-3 px-4 text-muted"><span>{FINISHED_PROJECT.name[locale]}</span><span class="tabular-nums">{FINISHED_PROJECT.tasks}/{FINISHED_PROJECT.tasks}</span></p>
+</details>

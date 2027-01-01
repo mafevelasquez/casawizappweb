@@ -1,0 +1,16 @@
+---
+/** Counts ticked boxes (ids box-1 to box-8) in CSS alone; see src/styles/demo.css. */
+interface Props {
+  boxes: number[];
+  /** Text after the number, to show a progress bar. Without it: how many are left to tick. */
+  rest?: string;
+}
+const { boxes, rest } = Astro.props;
+const style = `--total:${boxes.length};--ticked:${boxes.map((n) => `var(--b${n},0)`).join(' + ')}`;
+---
+{rest === undefined ? <span aria-hidden="true" class="tally-left" {style}></span> : (
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1" {style}>
+    <div aria-hidden="true" class="h-3 min-w-24 flex-1 overflow-hidden rounded-full bg-sand"><div class="tally-bar h-full rounded-full bg-teal"></div></div>
+    <span aria-hidden="true" class="tally-progress app-hint tabular-nums" data-rest={rest}></span>
+  </div>
+)}

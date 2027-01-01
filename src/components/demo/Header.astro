@@ -1,0 +1,13 @@
+---
+import type { Section } from '../../demo-data';
+import Badge from './Badge.astro';
+interface Props { section: Section; title: string; text?: string }
+const { section, title, text } = Astro.props;
+---
+<header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+  <div class="flex min-w-0 items-center gap-3">
+    <Badge {section} large />
+    <div class="min-w-0"><h1 class="app-title">{title}</h1>{text && <p class="app-hint">{text}</p>}</div>
+  </div>
+  <slot />
+</header>

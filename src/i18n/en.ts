@@ -12,14 +12,14 @@ export const en = {
   },
   skip: 'Skip to content',
   nav: { label: 'Main', features: 'What’s inside', start: 'How it starts', faq: 'Questions' },
+  demo: 'Try the demo',
   otherLanguage: { name: 'Español', label: 'Ver esta página en español' },
   cta: open ? 'Start your household' : 'Open Casawiz',
   hero: {
     title: 'Running the house shouldn’t live in one person’s head',
     text: 'Casawiz keeps your family’s tasks, budget, projects, shopping and recipes in one shared place. Everyone sees what needs doing, and who’s doing it.',
-    secondary: 'See what’s inside',
     note: soon
-      ? 'Coming soon'
+      ? 'Coming soon. Until then, look around the demo.'
       : open
         ? 'Sign in with Google. Works in your browser, nothing to install.'
         : 'Sign in with Google. New accounts need an invite link from a household.',
@@ -68,7 +68,7 @@ export const en = {
   },
   projects: {
     title: 'Big jobs, in steps you can tick off',
-    text: 'A garden, a move, a birthday party. Break it into tasks and subtasks, share them out, and watch the bar fill up.',
+    text: 'A garden, a move, a big family lunch. Break it into tasks and subtasks, share them out, and watch the bar fill up.',
     alt: 'A project called Garden makeover, half done, with its list of tasks.',
   },
   assistant: {
@@ -160,7 +160,7 @@ export const en = {
   closing: {
     title: 'Put the house on everyone’s list',
     note: soon
-      ? 'Coming soon'
+      ? 'Coming soon. Until then, look around the demo.'
       : open
         ? 'Sign in with Google to create your household.'
         : 'Have an account or an invite link? You’re ready to go.',

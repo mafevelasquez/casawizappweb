@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../../config';
+import { ME, OPEN_TASKS, when } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Header from './Header.astro';
+import QuickAdd from './QuickAdd.astro';
+import TaskCard from './TaskCard.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = demo[locale];
+const views = ['all', 'today', 'upcoming', 'overdue', 'mine'] as const;
+---
+<Header section="tasks" title={d.sections.tasks} />
+<div class="app-filter">
+  <fieldset class="mt-4">
+    <legend class="sr-only">{d.tasks.views}</legend>
+    <div class="flex flex-wrap gap-2">
+      {views.map((view) => <label class="app-pill"><input type="radio" name="view" value={view} checked={view === 'all'} autocomplete="off" class="sr-only" />{d.tasks[view]}</label>)}
+    </div>
+  </fieldset>
+  <div class="mt-4"><QuickAdd {locale} /></div>
+  <ul class="mt-4 space-y-2">
+    {OPEN_TASKS.map((task) => (
+      <TaskCard {locale} {task} project={task.project} views={[task.day === undefined ? '' : when(task.day), task.who === ME ? 'mine' : ''].join(' ').trim()} />
+    ))}
+  </ul>
+</div>

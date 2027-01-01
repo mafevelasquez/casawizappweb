@@ -1,0 +1,15 @@
+---
+/** Looks like one of the app's fields. It is a button, so nobody types into something that goes nowhere. */
+import { Calendar, ChevronDown } from '@lucide/astro';
+import Pretend from './Pretend.astro';
+interface Props { label: string; hideLabel?: boolean; value: string; kind?: 'text' | 'date' | 'select'; class?: string }
+const { label, hideLabel = false, value, kind = 'text', class: cls } = Astro.props;
+---
+<div class={cls}>
+  {!hideLabel && <span aria-hidden="true" class="app-label mb-1">{label}<slot /></span>}
+  <Pretend class:list={['app-field', kind === 'text' && 'text-muted']}>
+    <span class="min-w-0 truncate"><span class="sr-only">{label}: </span>{value}</span>
+    {kind === 'date' && <Calendar class="size-5 shrink-0" aria-hidden="true" />}
+    {kind === 'select' && <ChevronDown class="size-5 shrink-0" aria-hidden="true" />}
+  </Pretend>
+</div>

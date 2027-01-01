@@ -1,0 +1,39 @@
+---
+import { ChevronLeft, Plus } from '@lucide/astro';
+import type { Locale } from '../../config';
+import { allTasks, demoFormat, type DemoProject } from '../../demo-data';
+import { demo } from '../../i18n/demo';
+import Field from './Field.astro';
+import Pretend from './Pretend.astro';
+import QuickAdd from './QuickAdd.astro';
+import Tally from './Tally.astro';
+import TaskCard from './TaskCard.astro';
+
+interface Props { locale: Locale; project: DemoProject }
+const { locale, project } = Astro.props;
+const d = demo[locale];
+const { link } = demoFormat(locale);
+const tasks = allTasks(project);
+---
+<nav aria-label={d.common.breadcrumb}><a href={link('projects/')} class="app-link -ml-2"><ChevronLeft class="size-5" aria-hidden="true" />{d.sections.projects}</a></nav>
+<header class="mt-2 mb-4 flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0"><h1 class="app-title">{project.name[locale]}</h1><p class="app-hint mt-1">{project.text[locale]}</p></div>
+  <div class="flex flex-wrap items-center gap-2">
+    <Field label={d.projects.status} hideLabel value={d.projects.active} kind="select" class="w-32" />
+    <Pretend class="app-btn">{d.common.edit}</Pretend>
+    <Pretend class="app-btn danger">{d.common.delete}</Pretend>
+  </div>
+</header>
+<Tally boxes={tasks.map((_, i) => i + 1)} rest={d.projects.ofDone(tasks.length)} />
+<div class="mt-6"><QuickAdd {locale} example={d.projects.addTask} /></div>
+<h2 class="sr-only">{d.projects.tasks} ({tasks.length})</h2>
+<ul class="mt-4 space-y-2">
+  {project.tasks.map((task) => (
+    <Fragment>
+      <TaskCard {locale} {task} box={tasks.indexOf(task) + 1}>
+        <div class="px-4 py-1"><Pretend class="app-link"><Plus class="size-[18px]" aria-hidden="true" />{d.projects.addSubtask}<span class="sr-only">: {task.title[locale]}</span></Pretend></div>
+      </TaskCard>
+      {task.subtasks?.map((sub) => <TaskCard {locale} task={sub} parent={task} box={tasks.indexOf(sub) + 1} />)}
+    </Fragment>
+  ))}
+</ul>

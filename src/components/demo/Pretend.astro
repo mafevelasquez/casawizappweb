@@ -1,0 +1,6 @@
+---
+/** A button that changes something in the app. Here it opens the note saying this is a demo. */
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'button'>;
+---
+<button type="button" popovertarget="demo-note" aria-haspopup="dialog" {...Astro.props}><slot /></button>

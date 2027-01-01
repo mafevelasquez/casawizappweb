@@ -21,6 +21,7 @@ npm run preview  # serve dist/
 | Coming soon, invite-only or open sign-ups | `src/config.ts` |
 | Privacy policy | `src/i18n/privacy.ts`; it is published only once `PRIVACY.operator` in `src/config.ts` is filled in |
 | Sections and layout | `src/components/Landing.astro`, `House.astro` |
+| Demo (`/demo/`, `/es/demo/`) | Household: `src/demo-data.ts`; wording: `src/i18n/demo.ts`; screens: `src/components/demo/` |
 | Colors and type | `src/styles/global.css` |
 | Screenshots | `src/assets/shots/<en or es>-<name>.png` (made-up family, never real data) |
 | Link previews | `public/og-en.png`, `public/og-es.png` (1200 × 630) |

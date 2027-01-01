@@ -1,0 +1,68 @@
+/* The demo's copies of the app's shared pieces, and the CSS that makes it react without JavaScript. */
+@layer theme, base, components, utilities;
+@reference './global.css';
+
+:root {
+  --line: hsl(30 12% 50%);
+  --danger: hsl(356 68% 42%);
+}
+/* A focused control is never left under the sticky menu or the bottom bar. */
+html {
+  scroll-padding-block: 7rem;
+}
+
+/* In a layer, so utility classes in the markup win over these. */
+@layer components {
+  .app-title { @apply text-[clamp(1.75rem,1.4rem+1.5vw,2.25rem)] leading-tight font-extrabold; }
+  .app-section { @apply text-[1.375rem] leading-[1.3] font-bold tracking-normal; }
+  .app-hint { @apply text-base leading-[1.4] text-muted; }
+  .app-label { @apply block text-base leading-[1.4] font-bold text-muted; }
+  .app-card { @apply rounded-2xl border border-sand bg-white p-4 shadow-[0_1px_2px_rgb(60_40_10/0.05),0_4px_14px_rgb(60_40_10/0.06)] sm:p-6; }
+  .app-list { @apply divide-y divide-sand rounded-2xl border border-sand bg-white shadow-[0_1px_2px_rgb(60_40_10/0.05),0_4px_14px_rgb(60_40_10/0.06)]; }
+  .app-btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--line)] bg-white px-5 py-2 text-lg leading-tight font-bold hover:bg-sand; }
+  .app-btn.primary { @apply border-teal bg-teal text-white hover:bg-teal-deep; }
+  .app-btn.danger { @apply border-[var(--danger)] text-[var(--danger)]; }
+  .app-link { @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-base font-bold text-muted underline-offset-4 hover:text-ink hover:underline; }
+  .app-link.danger { @apply text-[var(--danger)]; }
+  .app-field { @apply flex min-h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-white px-3 py-2 text-left text-lg leading-tight; }
+  .app-chip { @apply inline-flex items-center rounded-full bg-sand px-3 py-1 text-base text-muted; }
+  .app-check { @apply size-7 shrink-0 cursor-pointer accent-teal; }
+  .app-tick { @apply flex min-h-12 cursor-pointer items-center gap-3 py-2 leading-normal; }
+  .app-tick:has(:checked) .title { @apply text-muted line-through; }
+  .app-pill { @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sand px-4 text-lg font-bold text-muted hover:text-ink; }
+  .app-pill:has(:checked) { @apply bg-teal text-white; }
+  .app-pill:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .app-row { @apply flex min-h-11 items-center justify-between gap-3 py-1 leading-normal hover:underline; }
+  .app-sheet { @apply w-full max-w-none rounded-t-3xl border border-sand bg-white p-5 text-ink sm:max-w-md sm:rounded-3xl sm:p-6; margin: auto 0 0; }
+  .app-sheet::backdrop { background: rgb(0 0 0 / 0.5); }
+  @media (width >= 40rem) { .app-sheet { margin: auto; } }
+}
+
+/* Tabs: the chosen radio button hides the rows that are not in its view. */
+.app-filter:has([value='today']:checked) [data-in]:not([data-in~='today']),
+.app-filter:has([value='upcoming']:checked) [data-in]:not([data-in~='upcoming']),
+.app-filter:has([value='overdue']:checked) [data-in]:not([data-in~='overdue']),
+.app-filter:has([value='mine']:checked) [data-in]:not([data-in~='mine']),
+.app-filter:has([value='market']:checked) [data-in]:not([data-in~='market']),
+.app-filter:has([value='pharmacy']:checked) [data-in]:not([data-in~='pharmacy']),
+.app-filter:has([value='none']:checked) [data-in]:not([data-in~='none']) {
+  display: none;
+}
+
+/* Live counts: ticking box n sets --bn to 1, and Tally.astro adds them up. Up to 8 boxes a page.
+   Screen readers may skip CSS counters, so these are hidden from them. */
+body:has(#box-1:checked) { --b1: 1; }
+body:has(#box-2:checked) { --b2: 1; }
+body:has(#box-3:checked) { --b3: 1; }
+body:has(#box-4:checked) { --b4: 1; }
+body:has(#box-5:checked) { --b5: 1; }
+body:has(#box-6:checked) { --b6: 1; }
+body:has(#box-7:checked) { --b7: 1; }
+body:has(#box-8:checked) { --b8: 1; }
+.tally-left::before { counter-reset: n calc(var(--total) - (var(--ticked))); content: counter(n); }
+.tally-progress::before {
+  counter-reset: done calc(var(--ticked)) percent calc(100 * (var(--ticked)) / var(--total));
+  content: counter(percent) '% · ' counter(done) attr(data-rest);
+}
+.tally-bar { width: calc(100% * (var(--ticked)) / var(--total)); transition: width 300ms; }
+@media (prefers-reduced-motion: reduce) { .tally-bar { transition: none; } }
